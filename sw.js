@@ -1,5 +1,5 @@
-const SHELL_VERSION = "879fc95bf8ed2cd1"
-const SHELL_FILES = ["index-BTKN06sC.js","index-mPSBe1aG.css","ledger-kuaile-CZ0MWGRR.woff2","index.html","ledger-comet-180.png","ledger-comet-192.png","ledger-comet-512.png","ledger.webmanifest","zcool-kuaile-license.txt"]
+const SHELL_VERSION = "411300feb79ec8a7"
+const SHELL_FILES = ["index-CVmrMxdJ.css","index-DCBV72hM.js","ledger-kuaile-CZ0MWGRR.woff2","index.html","ledger-comet-180.png","ledger-comet-192.png","ledger-comet-512.png","ledger.webmanifest","zcool-kuaile-license.txt"]
 const cachePrefix = 'ledger-shell:' + self.registration.scope + ':'
 const cacheName = cachePrefix + SHELL_VERSION
 const startUrl = new URL('./', self.registration.scope)

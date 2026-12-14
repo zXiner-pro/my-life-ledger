@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="./ledger-comet-180.png" />
     <link rel="manifest" href="./ledger.webmanifest" />
     <title>Ledger</title>
-    <script type="module" crossorigin src="./index-BTKN06sC.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-mPSBe1aG.css">
+    <script type="module" crossorigin src="./index-DCBV72hM.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-CVmrMxdJ.css">
   </head>
   <body>
     <div id="startup-greeting" class="startup-greeting" aria-hidden="true" hidden>
@@ -72,6 +72,15 @@
 
         <section class="panel" data-page="bills" aria-labelledby="bills-heading" hidden>
           <div class="section-heading"><h2 id="bills-heading">历史账单</h2></div>
+          <details class="backup-panel">
+            <summary>备份与恢复</summary>
+            <p>备份包含所有账单、已删除记录和生活费周期。</p>
+            <div class="backup-actions">
+              <button class="button secondary" id="backup-export" type="button">导出完整备份</button>
+              <label class="button secondary backup-import">选择备份恢复<input id="backup-file" type="file" accept=".json,application/json" /></label>
+            </div>
+            <p id="backup-status" role="status"></p>
+          </details>
           <details class="deleted-history" id="deleted-history" hidden>
             <summary id="deleted-summary">已删除账单</summary>
             <div class="archive-actions"><button class="bill-action" id="purge-deleted" type="button">清空已删除账单</button></div>
