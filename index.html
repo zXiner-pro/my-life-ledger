@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="./ledger-comet-180.png" />
     <link rel="manifest" href="./ledger.webmanifest" />
     <title>Ledger</title>
-    <script type="module" crossorigin src="./index-DCBV72hM.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-CVmrMxdJ.css">
+    <script type="module" crossorigin src="./index-DYh8kIkd.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-uGCLrObR.css">
   </head>
   <body>
     <div id="startup-greeting" class="startup-greeting" aria-hidden="true" hidden>
@@ -141,7 +141,7 @@
     </div>
 
     <dialog class="entry-dialog" id="transaction-dialog" aria-labelledby="form-heading">
-      <form>
+      <form id="transaction-form">
         <div class="expense-handle" hidden aria-hidden="true"></div>
         <div class="transaction-heading">
           <h2 id="form-heading" tabindex="-1" autofocus>记一笔支出</h2>
@@ -158,10 +158,7 @@
             <fieldset class="category-field" aria-describedby="form-error">
               <legend>消费分类</legend>
               <div class="category-options" id="quick-categories"></div>
-              <details id="more-categories" class="more-categories">
-                <summary>更多分类</summary>
-                <div class="category-options"></div>
-              </details>
+              <button id="more-categories-button" class="more-categories" type="button" aria-haspopup="dialog">更多分类 ▴</button>
             </fieldset>
             <details class="entry-disclosure date-disclosure" id="income-date-field" hidden>
               <summary>
@@ -214,6 +211,9 @@
           <button class="button primary" type="submit">保存</button>
         </div>
       </form>
+    </dialog>
+    <dialog id="category-dialog" class="category-dialog" aria-label="选择消费分类">
+      <div class="category-options" id="additional-categories"></div>
     </dialog>
     <dialog class="entry-dialog" id="cycle-dialog" aria-labelledby="cycle-form-heading">
       <form>
