@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="./ledger-comet-180.png" />
     <link rel="manifest" href="./ledger.webmanifest" />
     <title>Ledger</title>
-    <script type="module" crossorigin src="./index-BufRcNAP.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-D-OBZzFp.css">
+    <script type="module" crossorigin src="./index-qfeP0bdC.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-DWDwUQD7.css">
   </head>
   <body>
     <div id="startup-greeting" class="startup-greeting" aria-hidden="true" hidden>
@@ -78,8 +78,17 @@
             <div class="backup-actions">
               <button class="button secondary" id="backup-export" type="button">导出完整备份</button>
               <label class="button secondary backup-import">选择备份恢复<input id="backup-file" type="file" accept=".json,application/json" /></label>
+              <label class="button secondary backup-import">选择分类调整文件<input id="category-plan-file" type="file" accept=".json,application/json" /></label>
             </div>
             <p id="backup-status" role="status"></p>
+            <div id="category-plan-preview" hidden>
+              <p id="category-plan-heading"></p>
+              <ul id="category-plan-list"></ul>
+              <div class="backup-actions">
+                <button class="button secondary" type="button" id="category-plan-cancel">取消</button>
+                <button class="button primary" type="button" id="category-plan-apply">确认调整分类</button>
+              </div>
+            </div>
           </details>
           <details class="deleted-history" id="deleted-history" hidden>
             <summary id="deleted-summary">已删除账单</summary>
