@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="./ledger-comet-180.png" />
     <link rel="manifest" href="./ledger.webmanifest" />
     <title>Ledger</title>
-    <script type="module" crossorigin src="./index-C2lChYGr.js"></script>
+    <script type="module" crossorigin src="./index-CTFVPnYD.js"></script>
     <link rel="stylesheet" crossorigin href="./index-DWDwUQD7.css">
   </head>
   <body>
@@ -50,8 +50,6 @@
               <dl class="cycle-totals">
                 <div><dt>本期生活费</dt><dd data-cycle-amount="incomeFen">—</dd></div>
                 <div><dt>本期支出</dt><dd data-cycle-amount="spentFen">—</dd></div>
-                <div><dt>上期结转</dt><dd data-cycle-amount="carryFen">—</dd></div>
-                <div><dt>当前总资产</dt><dd data-cycle-amount="totalAssetsFen">—</dd></div>
               </dl>
             </details>
             <div class="cycle-actions" id="cycle-actions">
@@ -71,7 +69,8 @@
         </section>
 
         <section class="panel" data-page="bills" aria-labelledby="bills-heading" hidden>
-          <div class="section-heading"><h2 id="bills-heading">历史账单</h2></div>
+          <div class="section-heading"><h2 id="bills-heading">周期账单</h2></div>
+          <label class="field analysis-month"><span>选择周期</span><select id="bills-cycle" disabled></select></label>
           <details class="backup-panel">
             <summary>备份与恢复</summary>
             <p>备份包含所有账单、已删除记录和生活费周期。</p>
@@ -101,17 +100,13 @@
 
         <section class="analysis" data-page="analytics" aria-labelledby="analytics-heading" hidden>
           <h2 id="analytics-heading">消费分析</h2>
-          <div class="analysis-controls" role="group" aria-label="统计范围">
-            <button class="button secondary" type="button" data-analytics-scope="month" aria-pressed="true">按月份</button>
-            <button class="button secondary" type="button" data-analytics-scope="cycle" aria-pressed="false">当前生活费周期</button>
-          </div>
           <label class="field analysis-month">
-            <span>选择月份</span>
-            <select id="analytics-month" disabled><option value="">本月</option></select>
+            <span>选择周期</span>
+            <select id="analytics-cycle" disabled></select>
           </label>
 
           <section class="analysis-total" aria-labelledby="analytics-total-heading">
-            <h3 id="analytics-total-heading">本月支出</h3>
+            <h3 id="analytics-total-heading">本期支出</h3>
             <p id="analytics-total" class="analysis-amount">—</p>
             <p id="analytics-dates" class="analysis-dates"></p>
           </section>
@@ -236,7 +231,7 @@
             <div class="entry-disclosure-fields">
               <label class="field">
                 <span>选择开始日期</span>
-                <input name="startDate" type="date" min="0001-01-01" max="9999-12-02" required />
+              <input name="startDate" type="date" min="0001-01-01" max="9999-12-31" required />
               </label>
             </div>
           </details>
