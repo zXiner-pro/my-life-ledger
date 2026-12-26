@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="./ledger-comet-180.png" />
     <link rel="manifest" href="./ledger.webmanifest" />
     <title>Ledger</title>
-    <script type="module" crossorigin src="./index-CTFVPnYD.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-DWDwUQD7.css">
+    <script type="module" crossorigin src="./index-BEKrjg1g.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-B824xoyd.css">
   </head>
   <body>
     <div id="startup-greeting" class="startup-greeting" aria-hidden="true" hidden>
@@ -27,7 +27,7 @@
     <div class="app-shell">
       <header class="brand">
         <h1>Ledger</h1>
-        <button class="button secondary income-entry" type="button" data-add="income">生活费到账</button>
+        <button class="button secondary income-entry" type="button" data-add="income"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>生活费到账</button>
       </header>
 
       <main id="content">
@@ -39,18 +39,37 @@
 
         <section data-page="home" aria-label="首页">
           <section class="cycle-card" aria-labelledby="cycle-heading">
+            <svg class="flight" aria-hidden="true" viewBox="0 0 190 150">
+              <circle cx="134" cy="58" r="42" fill="#ffdf90"/>
+              <path fill="#fff" opacity=".8" d="M5 58q0-7 11-8 8-27 30-12 6 4 6 10 16 0 16 10zM145 111q0-8 11-9 7-19 24-9 9-1 14 7v11z"/>
+              <path d="M-4 139Q62 146 42 119C28 102 12 135 74 111" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+              <g transform="rotate(-10 100 80)">
+                <path d="M92 89Q68 96 59 79T46 71" fill="none" stroke="#191e31" stroke-width="9" stroke-linecap="round"/>
+                <path fill="#191e31" d="M78 91Q65 81 74 57L79 29Q80 25 97 43Q107 41 116 45L132 34Q136 32 134 57Q148 80 123 91Z"/>
+                <g fill="white"><ellipse cx="104" cy="62" rx="5" ry="7"/><ellipse cx="122" cy="62" rx="5" ry="7"/></g>
+                <g fill="#191e31"><circle cx="106" cy="62" r="2.7"/><circle cx="124" cy="62" r="2.7"/></g>
+                <path stroke="white" stroke-width="1.6" d="M110 71q3 4 6 0" fill="none"/>
+                <path fill="#8197ec" d="M33 78 172 73 72 125 68 98Z"/>
+                <path fill="white" d="M33 78 172 73 68 98ZM78 101 172 73 111 124Z"/>
+                <path fill="#475fae" d="M78 101 72 125 93 111Z"/>
+                <path stroke="#191e31" stroke-width="10" stroke-linecap="round" d="M94 74v7m28-7v6"/>
+              </g>
+              <path fill="white" d="M56 4q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13M167 7q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M141 119q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
+            </svg>
             <div class="cycle-heading">
               <h2 id="cycle-heading">生活费周期</h2>
-              <p id="cycle-dates" class="cycle-dates" hidden></p>
+              
             </div>
             <p id="cycle-balance" class="cycle-balance" data-cycle-amount="balanceFen" hidden>—</p>
+            <p id="cycle-dates" class="cycle-dates" hidden></p>
             <p id="cycle-status">待初始化</p>
-            <details class="cycle-details" id="cycle-details" hidden>
-              <summary>周期详情</summary>
-              <dl class="cycle-totals">
+            <dl class="cycle-totals" hidden>
                 <div><dt>本期生活费</dt><dd data-cycle-amount="incomeFen">—</dd></div>
                 <div><dt>本期支出</dt><dd data-cycle-amount="spentFen">—</dd></div>
               </dl>
+            <details class="cycle-details" id="cycle-details" hidden>
+              <summary>周期详情</summary>
+              <p class="period-info"></p>
             </details>
             <div class="cycle-actions" id="cycle-actions">
               <p id="cycle-upcoming" class="cycle-upcoming" hidden></p>
@@ -64,7 +83,7 @@
               <a href="#bills">查看账单</a>
             </div>
             <ul class="bill-list" id="recent-expenses"></ul>
-            <p class="empty-state" id="recent-empty" hidden>暂无消费记录</p>
+            <p class="empty-state" id="recent-empty" hidden>还没有消费记录，点右下角「＋」记一笔</p>
           </section>
         </section>
 
@@ -106,6 +125,7 @@
           </label>
 
           <section class="analysis-total" aria-labelledby="analytics-total-heading">
+            <div class="donut" aria-hidden="true"></div>
             <h3 id="analytics-total-heading">本期支出</h3>
             <p id="analytics-total" class="analysis-amount">—</p>
             <p id="analytics-dates" class="analysis-dates"></p>
